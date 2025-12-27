@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Masabiin Cafe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-coffee"></i>
+                <h2>MASABIIN Cafe</h2>
+            </div>
+            <ul class="menu-list">
+                <li class="menu-item active" onclick="bukaHalaman('transaksi')" id="menu-transaksi">
+                    <i class="fas fa-cash-register"></i> Transaksi
+                </li>
+                <li class="menu-item" onclick="bukaHalaman('tambah')" id="menu-tambah">
+                    <i class="fas fa-plus-circle"></i> Tambah Menu
+                </li>
+                <li class="menu-item">
+                    <i class="fas fa-box"></i> Stok Barang
+                </li>
+                <li class="menu-item">
+                    <i class="fas fa-chart-line"></i> Laporan
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            
+            <div id="halaman-transaksi" class="view-section">
+                <div class="transaksi-layout">
+                    
+                    <div class="menu-section">
+                        <header class="top-header">
+                            <h1>Daftar Menu</h1>
+                            <div class="search-box">
+                                <i class="fas fa-search" style="color: #ccc;"></i>
+                                <input type="text" placeholder="Cari menu...">
+                            </div>
+                        </header>
+
+                        <div class="menu-grid">
+                            </div>
+                    </div>
+
+                    <aside class="cart-panel">
+                        <div class="cart-header">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3>Pesanan</h3>
+                        </div>
+                        <div class="cart-items">
+                            <p style="margin-top: 50px;">Keranjang Kosong</p>
+                        </div>
+                        <div class="cart-footer">
+                            <div class="total-row">
+                                <span>Total</span>
+                                <span>Rp 0</span>
+                            </div>
+                            <button class="btn-bayar">BAYAR SEKARANG</button>
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+
+            <div id="halaman-tambah" class="view-section" style="display: none;">
+                <div class="menu-section form-centered">
+                    <header class="top-header" style="width: 100%; max-width: 600px;">
+                        <h1>Input Menu Baru</h1>
+                    </header>
+
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label>Nama Menu</label>
+                            <input type="text" id="nama" placeholder="Contoh: Matcha Latte">
+                        </div>
+                        <div class="row">
+                            <div class="form-group half">
+                                <label>Harga (Rp)</label>
+                                <input type="number" id="harga" placeholder="0">
+                            </div>
+                            <div class="form-group half">
+                                <label>Stok</label>
+                                <input type="number" id="stok" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori</label>
+                            <select id="kategori">
+                                <option value="Minuman">Minuman</option>
+                                <option value="Makanan">Makanan</option>
+                                <option value="Snack">Snack</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nama File Gambar</label>
+                            <input type="text" id="gambar" placeholder="contoh.jpg">
+                        </div>
+                        <button id="tombolSimpan" class="btn-simpan">
+                          <i class="fas fa-save"></i> SIMPAN MENU
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+/* === RESET & FONT === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f6fa; /* Warna Background Abu muda */
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* === LAYOUT UTAMA === */
+.container {
+    display: flex;
+    height: 100%;
+}
+
+/* === 1. SIDEBAR (KIRI) === */
+.sidebar {
+    width: 250px;
+    background-color: #2c3e50; /* Warna Biru Gelap sesuai screenshot */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+.logo i {
+    font-size: 40px;
+    color: #e67e22; /* Ikon Kopi Oranye */
+    margin-bottom: 10px;
+}
+
+.logo h2 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.menu-list {
+    list-style: none;
+}
+
+.menu-item {
+    padding: 15px 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+    font-size: 16px;
+    color: #b2bec3;
+}
+
+.menu-item i {
+    width: 30px;
+    font-size: 18px;
+}
+
+.menu-item:hover, .menu-item.active {
+    background-color: #34495e; /* Warna hover sedikit terang */
+    color: white;
+    border-left: 5px solid #e67e22; /* Garis oranye di kiri */
+}
+
+/* === 2. AREA TENGAH (MENU GRID) === */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+.view-section {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Layout Transaksi: Membagi Tengah (Menu) dan Kanan (Keranjang) */
+.transaksi-layout {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+.menu-section {
+    flex: 1; /* Mengambil sisa ruang */
+    padding: 30px;
+    overflow-y: auto; /* Bisa discroll */
+}
+
+/* Header & Search */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.top-header h1 {
+    font-size: 24px;
+    color: #2d3436;
+}
+
+.search-box {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 50px; /* Bulat lonjong */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    width: 300px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    margin-left: 10px;
+    width: 100%;
+    font-size: 14px;
+}
+
+/* GRID KARTU MENU */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.icon-menu {
+    background: #fdf0e0; /* Lingkaran background ikon */
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+}
+
+.icon-menu i {
+    font-size: 35px;
+    color: #e67e22;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #2d3436;
+}
+
+.price {
+    color: #27ae60; /* Warna Hijau Harga */
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* === 3. PANEL KERANJANG (KANAN) === */
+.cart-panel {
+    width: 350px;
+    background: white;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.02);
+}
+
+.cart-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-header h3 {
+    margin-left: 10px;
+    color: #2d3436;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    color: #b2bec3;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.cart-footer {
+    margin-top: auto;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #2d3436;
+}
+
+.btn-bayar {
+    width: 100%;
+    padding: 15px;
+    background-color: #e67e22; /* Tombol Oranye */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-bayar:hover {
+    background-color: #d35400;
+}
+
+/* === FORM TAMBAH MENU (Hidden) === */
+.form-centered {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2d3436;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #f9f9f9;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+.half { flex: 1; }
+
+.btn-simpan {
+    width: 100%;
+    padding: 15px;
+    background-color: #27ae60; /* Tombol Simpan Hijau */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.btn-simpan:hover { background-color: #219150; }
